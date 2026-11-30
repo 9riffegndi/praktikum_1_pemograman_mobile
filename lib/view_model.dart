@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+﻿import 'package:flutter/cupertino.dart';
 import 'model.dart';
 
 class QuizViewModel extends ChangeNotifier {
@@ -9,6 +9,8 @@ class QuizViewModel extends ChangeNotifier {
   int answeredQuestionCount = 0;
   int score = 0;
   bool didAnswerQuestion = false;
+  int? selectedAnswerIndex;
+
   bool get hasNextQuestion => answeredQuestionCount < totalQuestions;
 
   QuizViewModel({required this.onGameOver}) {
@@ -23,19 +25,25 @@ class QuizViewModel extends ChangeNotifier {
     }
 
     didAnswerQuestion = false;
+    selectedAnswerIndex = null;
 
     notifyListeners();
   }
 
   void checkAnswer(int selectedIndex) {
-    if (!didAnswerQuestion && currentQuestion?.correctAnswer == selectedIndex) {
+    if (didAnswerQuestion) return;
+
+    selectedAnswerIndex = selectedIndex;
+    if (currentQuestion?.correctAnswer == selectedIndex) {
       score++;
     }
 
     didAnswerQuestion = true;
 
     if (!_questionBank.hasNextQuestion) {
-      onGameOver();
+      Future.delayed(const Duration(milliseconds: 900), () {
+        onGameOver();
+      });
     }
 
     notifyListeners();

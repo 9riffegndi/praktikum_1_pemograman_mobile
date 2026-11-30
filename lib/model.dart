@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+﻿import 'dart:math' as math;
 
 class Question {
   final String question;
@@ -29,24 +29,29 @@ class QuestionBank {
 List<Question> _createQuestions() {
   return [
     Question(
-      'What class used to create custom explicit animations in Flutter?',
-      ['AnimationController', 'AnimatedWidget', 'AnimatedBuilder', 'Tween'],
+      'File apa yang digunakan untuk mendefinisikan layanan multi-container pada Docker?',
+      ['docker-compose.yml', 'Dockerfile', 'package.json', 'nginx.conf'],
       0,
     ),
     Question(
-      'Which widget is used to rebuild its child whenever an animation changes?',
-      [
-        'AnimatedContainer',
-        'AnimatedBuilder',
-        'AnimatedSwitcher',
-        'AnimatedOpacity',
-      ],
+      'ORM modern pada ekosistem TypeScript/Node.js yang menggunakan file schema.prisma adalah?',
+      ['Sequelize', 'Prisma', 'Mongoose', 'TypeORM'],
       1,
     ),
     Question(
-      'What class is used to define the start and end values for an animation?',
-      ['Tween', 'Curve', 'AnimationController', 'AnimatedWidget'],
-      0,
+      'Status kode HTTP mana yang menandakan request berhasil dan resource baru telah dibuat?',
+      ['200 OK', '201 Created', '204 No Content', '400 Bad Request'],
+      1,
+    ),
+    Question(
+      'Komponen Nginx yang berfungsi meneruskan request klien ke server backend disebut?',
+      ['Load Balancer', 'Static Serving', 'Reverse Proxy', 'DNS Resolver'],
+      2,
+    ),
+    Question(
+      'Pola arsitektur Flutter yang memisahkan logika bisnis dan state dari tampilan UI adalah?',
+      ['Singleton', 'MVVM', 'Factory', 'Adapter'],
+      1,
     ),
   ];
 }
